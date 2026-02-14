@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Janvi ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* start screen */
+#startScreen{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:linear-gradient(#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* main page */
+#main{
+  display:none;
+  height:100vh;
+  background:linear-gradient(#ff9a9e,#fecfef);
+}
+
+button{
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  position:absolute;
+}
+
+#yesBtn{background:green;color:white;left:38%;}
+#noBtn{background:red;color:white;left:55%;}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:24px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" onclick="startSite()">💖 Tap to open your surprise 💖</div>
+
+<div id="main">
+  <h1 style="padding-top:120px;color:white;">Will you be my Valentine ❤️ Janvi ?</h1>
+  <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+  <button id="noBtn" onmouseover="moveButton()">NO 😢</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<audio id="boom">
+<source src="https://www.soundjay.com/explosion/explosion-01.mp3">
+</audio>
+
+<script>
+
+function startSite(){
+document.getElementById("startScreen").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+
+// floating hearts background
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+}
+
+function yesClicked(){
+document.getElementById("boom").play();
+
+document.body.innerHTML=
+"<div style='height:100vh;background:linear-gradient(#ff758c,#ff7eb3);text-align:center;padding-top:120px;color:white;'>"+
+"<h1>🎉 CONGRATULATIONS JANVI 🎉</h1>"+
+"<h2>You are officially my Valentine ❤️</h2>"+
+"<h2>I Love You So Much 😍</h2>"+
+"</div>";
+
+// confetti blast
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+document.body.appendChild(conf);
+}
+}
+
+function moveButton(){
+var x=Math.random()*(window.innerWidth-150);
+var y=Math.random()*(window.innerHeight-100);
+document.getElementById("noBtn").style.left=x+"px";
+document.getElementById("noBtn").style.top=y+"px";
+}
+
+</script>
+
+</body>
+</html>
